@@ -58,8 +58,8 @@ mod fallback_store {
 
         let mut salt = [0u8; 16];
         let mut nonce_bytes = [0u8; 12];
-        rand::thread_rng().fill_bytes(&mut salt);
-        rand::thread_rng().fill_bytes(&mut nonce_bytes);
+        rand::rng().fill_bytes(&mut salt);
+        rand::rng().fill_bytes(&mut nonce_bytes);
 
         let machine_id = super::get_os_machine_id()
             .await
@@ -506,7 +506,7 @@ fn store_secret(key: &str, value: &str) -> Result<(), String> {
 
 fn delete_secret(key: &str) -> Result<(), String> {
     match keyring_entry(key) {
-        Ok(entry) => match entry.delete_password() {
+        Ok(entry) => match entry.delete_credential() {
             Ok(_) | Err(KeyringError::NoEntry) => Ok(()),
             Err(e) => Err(format!("Failed to remove {key} from secure storage: {e}")),
         },

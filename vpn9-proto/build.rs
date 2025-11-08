@@ -3,9 +3,9 @@ fn main() {
         std::env::set_var("PROTOC", protoc_path);
     }
     println!("cargo:rerun-if-changed=proto/vpn9/daemon.proto");
-    tonic_build::configure()
+    tonic_prost_build::configure()
         .build_client(true)
         .build_server(true)
-        .compile(&["proto/vpn9/daemon.proto"], &["proto"])
+        .compile_protos(&["proto/vpn9/daemon.proto"], &["proto"])
         .expect("failed to compile gRPC definitions");
 }

@@ -1,5 +1,6 @@
 use std::{convert::TryFrom, io, time::Duration};
 
+use hyper_util::rt::TokioIo;
 use log::{error, info, warn};
 use serde::Serialize;
 use tauri::{AppHandle, Emitter};
@@ -36,7 +37,7 @@ async fn connect_daemon() -> Result<WireguardControlClient<Channel>, String> {
         .connect_with_connector(service_fn(move |_| {
             let path = path.clone();
             async move {
-                UnixStream::connect(path.clone()).await.map_err(|err| {
+                let stream = UnixStream::connect(path.clone()).await.map_err(|err| {
                     if err.kind() == io::ErrorKind::PermissionDenied {
                         io::Error::new(
                             io::ErrorKind::PermissionDenied,
@@ -48,7 +49,8 @@ async fn connect_daemon() -> Result<WireguardControlClient<Channel>, String> {
                     } else {
                         err
                     }
-                })
+                })?;
+                Ok::<_, io::Error>(TokioIo::new(stream))
             }
         }))
         .await

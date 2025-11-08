@@ -53,8 +53,8 @@ mod aead_fallback {
         // Random salt and nonce
         let mut salt = [0u8; 16];
         let mut nonce_bytes = [0u8; 12];
-        rand::thread_rng().fill_bytes(&mut salt);
-        rand::thread_rng().fill_bytes(&mut nonce_bytes);
+        rand::rng().fill_bytes(&mut salt);
+        rand::rng().fill_bytes(&mut nonce_bytes);
 
         let machine_id = super::get_os_machine_id()
             .await
@@ -401,10 +401,10 @@ pub(crate) async fn get_stored_tokens() -> Result<(String, String), String> {
 pub(crate) async fn clear_stored_tokens() -> Result<(), String> {
     // Clear from keyring (ignore missing entries)
     if let Ok(access_entry) = get_keyring_entry("access_token") {
-        let _ = access_entry.delete_password();
+        let _ = access_entry.delete_credential();
     }
     if let Ok(refresh_entry) = get_keyring_entry("refresh_token") {
-        let _ = refresh_entry.delete_password();
+        let _ = refresh_entry.delete_credential();
     }
 
     // Remove legacy token file if present

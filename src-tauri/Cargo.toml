@@ -32,27 +32,28 @@ serde_json = "1"
 tokio = { version = "1", features = ["time", "fs", "macros", "rt", "sync", "net"] }
 uuid = { version = "1.0", features = ["v4"] }
 sha2 = "0.10"
-sysinfo = "0.30"
-reqwest = { version = "0.11", features = ["json"] }
+sysinfo = "0.37"
+reqwest = { version = "0.12", features = ["json"] }
 jsonwebtoken = "9"
 chrono = { version = "0.4", features = ["serde"] }
-keyring = "2.0"
+keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service"] }
 tauri-plugin-log = "2"
 log = "0.4.27"
-dirs = "5.0"
-base64 = "0.21"
-rand = "0.8"
+dirs = "6"
+base64 = "0.22"
+rand = "0.9"
 defguard_wireguard_rs = "0.7.7"
 vpn9-api = { path = "../vpn9-api" }
 
 # Platform-specific dependencies
 [target.'cfg(windows)'.dependencies]
-winreg = "0.50"
+winreg = "0.55"
 
 [target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]
 tokio-stream = "0.1"
-tonic = { version = "0.11", features = ["transport"] }
-tower = "0.4"
+tonic = { version = "0.14", features = ["transport"] }
+tower = "0.5"
+hyper-util = { version = "0.1", features = ["tokio"] }
 vpn9-proto = { path = "../vpn9-proto" }
 
 [features]
