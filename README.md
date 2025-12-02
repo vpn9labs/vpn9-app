@@ -35,7 +35,7 @@ The application features a modern, responsive UI built with [Leptos](https://lep
 - 🔐 **Passphrase-based Authentication** - Secure login with memorable passphrases
 - 🌍 **Global Server Network** - Connect to VPN servers worldwide
 - 🚀 **Fast & Lightweight** - Native performance with Rust backend
-- 📱 **Cross-platform** - Works on Windows, macOS, Linux, iOS, and Android
+- 📱 **Cross-platform** - Works on Windows, macOS, and Linux (iOS and Android coming soon)
 
 ### Security Features
 - 🛡️ **Kill Switch** - Blocks internet if VPN disconnects (coming soon)
@@ -115,19 +115,43 @@ The built application will be in `src-tauri/target/release/bundle/`.
 
 ```
 vpn9-app/
-├── src/                    # Frontend (Leptos/WASM)
-│   ├── app.rs             # Main UI components
-│   └── main.rs            # Frontend entry point
-├── src-tauri/             # Backend (Tauri/Rust)
+├── src/                       # Frontend (Leptos/WASM)
+│   ├── app.rs                 # Main UI components
+│   └── main.rs                # Frontend entry point
+├── src-tauri/                 # Tauri backend application
 │   ├── src/
-│   │   ├── lib.rs         # Core backend logic
-│   │   └── main.rs        # Tauri entry point
-│   ├── icons/             # Application icons
-│   └── tauri.conf.json    # Tauri configuration
-├── index.html             # HTML template
-├── styles.css             # Application styles
-├── Cargo.toml             # Rust workspace config
-└── Trunk.toml             # Frontend build config
+│   │   ├── lib.rs             # Core backend logic
+│   │   ├── main.rs            # Tauri entry point
+│   │   └── wireguard/         # WireGuard integration
+│   ├── vendor/                # Vendored dependencies
+│   │   └── boringtun-0.5.3/   # WireGuard implementation
+│   ├── icons/                 # Application icons
+│   ├── capabilities/          # Tauri security capabilities
+│   └── Cargo.toml             # Tauri app configuration
+├── vpn9-daemon/               # System daemon service (Linux/macOS)
+│   ├── src/
+│   │   ├── main.rs            # Daemon entry point
+│   │   └── backend/           # Platform-specific backends
+│   └── Cargo.toml             # Daemon configuration
+├── vpn9-proto/                # gRPC protocol definitions
+│   ├── proto/                 # Protobuf files
+│   │   └── vpn9/              # VPN9 service definitions
+│   ├── src/                   # Generated Rust code
+│   └── Cargo.toml             # Proto configuration
+├── vpn9-api/                  # VPN9 backend API client library
+│   ├── src/                   # API client implementation
+│   └── Cargo.toml             # API client configuration
+├── packaging/                 # Platform-specific packaging
+│   ├── linux/                 # Linux packaging scripts
+│   │   ├── systemd/           # Systemd service files
+│   │   └── scripts/           # Debian/RPM scripts
+│   └── macos/                 # macOS packaging scripts
+│       └── scripts/           # Installer scripts
+├── index.html                 # Frontend HTML template
+├── styles.css                 # Application styles
+├── Cargo.toml                 # Rust workspace configuration
+├── Trunk.toml                 # Frontend build configuration
+└── Makefile                   # Build automation (macOS installer)
 ```
 
 ### Architecture
@@ -138,6 +162,8 @@ The application uses a modern architecture with clear separation of concerns:
 - **Backend**: Tauri with Rust for system integration and VPN logic
 - **Communication**: Type-safe IPC between frontend and backend
 - **State Management**: Reactive signals for UI state
+- **VPN Daemon** (Linux/macOS): System service that handles privileged network operations via gRPC
+- **API Client**: Shared library (vpn9-api) for communicating with VPN9 backend services
 
 ### Key Components
 
@@ -150,7 +176,8 @@ The application uses a modern architecture with clear separation of concerns:
 #### VPN Connection Manager
 - Server selection with real-time load information
 - Connection state management
-- Future support for WireGuard and OpenVPN protocols
+- WireGuard protocol support (using defguard_wireguard_rs on Linux, boringtun on macOS)
+- System daemon architecture on Linux/macOS for privileged network operations
 
 #### Security Features
 - Hybrid device identification (OS ID → UUID → Hardware fingerprint)
