@@ -34,7 +34,7 @@ uuid = { version = "1.0", features = ["v4"] }
 sha2 = "0.10"
 sysinfo = "0.37"
 reqwest = { version = "0.12", features = ["json"] }
-jsonwebtoken = "9"
+jsonwebtoken = "10"
 chrono = { version = "0.4", features = ["serde"] }
 keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service"] }
 tauri-plugin-log = "2"
