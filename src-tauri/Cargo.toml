@@ -34,14 +34,14 @@ uuid = { version = "1.0", features = ["v4"] }
 sha2 = "0.10"
 sysinfo = "0.37"
 reqwest = { version = "0.12", features = ["json"] }
-jsonwebtoken = "9"
+jsonwebtoken = "10"
 chrono = { version = "0.4", features = ["serde"] }
 keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service"] }
 tauri-plugin-log = "2"
 log = "0.4.27"
 dirs = "6"
 base64 = "0.22"
-rand = "0.9"
+rand = "0.10"
 defguard_wireguard_rs = "0.7.7"
 vpn9-api = { path = "../vpn9-api" }
 
